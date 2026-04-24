@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gra w statki</title>
+    <link rel="stylesheet" href="cccc.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1><em>Statki</em></h1>
+      <p>Gra dla 2 osób</p>
+    </header>
+
+    <main class="container">
+      <section id="game-container">
+        <div id="status">Kliknij "Rozpocznij grę" aby zacząć.</div>
+        <div id="turn-counter">Tura: 0</div>
+        <div id="boards">
+          <div id="player1-board" class="board"></div>
+          <div id="player2-board" class="board"></div>
+        </div>
+        <section id="history-panel">
+          <h2>Historia strzałów</h2>
+          <ul id="history-list"></ul>
+        </section>
+        <div>
+          <button id="orientation-btn">Orientacja: pozioma</button>
+          <button id="randomize-btn">Losowe ustawienie</button>
+          <button id="bot-mode-btn">Tryb: gracz vs bot</button>
+          <button id="reset-btn">Nowa gra</button>
+        </div>
+        <div id="rules">
+          <h2>Zasady</h2>
+          <p>
+            1. Gra przebiega naprzemiennie: najpierw jeden z graczy oddaje
+            strzał, jeśli uda się mu trafić, może kontynuować strzelanie do
+            momentu, aż chybi.
+          </p>
+          <p>
+            2. Zatopienie statku ma miejsce, kiedy wszystkie kratki
+            symbolizujące ten okręt zostaną trafione przez drugiego gracza.
+          </p>
+          <p>
+            3. Nietrafiony strzał jest sygnalizowany zmianą koloru kratki na
+            niebieski, a trafiony na czerwony.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Ekran przejścia -->
+    <div id="transition-screen">
+      <div id="transition-box">
+        <h2 id="transition-title"></h2>
+        <p id="transition-sub"></p>
+        <div id="transition-count">3</div>
+      </div>
+    </div>
+
+    <script src="jjjj.js"></script>
+  </body>
+</html>

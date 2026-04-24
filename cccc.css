@@ -1,0 +1,207 @@
+/* ── Base ── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #eef2f7;
+  text-align: center;
+  padding: 20px;
+}
+
+.header {
+  font-size: 20px;
+  font-weight: bold;
+  background-color: #f1f1f1;
+  padding: 20px;
+  text-align: center;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+.container {
+  margin: 20px auto;
+  text-align: center;
+  background-color: #f1f1f1;
+  max-width: 960px;
+  width: min(100%, 960px);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* ── Status ── */
+#status {
+  font-size: 1rem;
+  font-weight: bold;
+  margin: 12px 0;
+  color: #333;
+  min-height: 24px;
+}
+
+#turn-counter {
+  font-size: 0.95rem;
+  color: #1a6faf;
+  margin: 8px 0 12px 0;
+  font-weight: 600;
+}
+
+#history-panel {
+  text-align: left;
+  background: #fff;
+  border: 1px solid #d8dce0;
+  border-radius: 10px;
+  padding: 14px 18px;
+  max-height: 220px;
+  overflow-y: auto;
+  margin: 12px auto 18px;
+  width: min(100%, 760px);
+}
+
+#history-panel h2 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  color: #1a6faf;
+}
+
+#history-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+#history-list li {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #333;
+  padding: 4px 0;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+#history-list li:last-child {
+  border-bottom: none;
+}
+
+/* ── Plansze ── */
+#boards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: 32px repeat(10, 36px);
+  gap: 0;
+  width: max-content;
+  min-width: fit-content;
+}
+
+.board .label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: #333;
+  background: #eef2f7;
+  border: 1px solid transparent;
+}
+
+.board .col-label,
+.board .row-label {
+  border: 1px solid #999;
+  background: #dde7f0;
+}
+
+.board .corner {
+  border: 1px solid transparent;
+  background: transparent;
+}
+
+/* ── Komórki ── */
+.cell {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #999;
+  display: inline-block;
+  cursor: pointer;
+  background-color: #cce8ff;
+  transition: background-color .1s;
+  vertical-align: top;
+}
+
+.cell:hover       { background-color: #a8d4f5; }
+.cell.ship        { background-color: #6c757d; }
+.cell.hit         { background-color: #dc3545; cursor: default; }
+.cell.miss        { background-color: #6699cc; cursor: default; }
+.cell.empty       { background-color: #cce8ff; }
+.cell.preview     { background-color: rgba(100, 180, 100, 0.7) !important; }
+.cell.preview-bad { background-color: rgba(220, 80, 80, 0.7)  !important; }
+.cell.shoot-hover { background-color: rgba(255, 215, 0, 0.7) !important; }
+.cell.sunk        { animation: sunkFlash 0.6s ease-in-out; }
+
+@keyframes sunkFlash {
+  0% { background-color: rgba(255, 200, 0, 1); transform: scale(1); }
+  50% { background-color: rgba(255, 100, 0, 1); transform: scale(1.05); }
+  100% { background-color: #dc3545; transform: scale(1); }
+}
+
+/* ── Przyciski ── */
+button {
+  margin: 6px;
+  padding: 8px 18px;
+  font-size: 15px;
+  border: none;
+  border-radius: 6px;
+  background: #1a6faf;
+  color: #fff;
+  cursor: pointer;
+}
+button:hover    { background: #1557a0; }
+button:disabled { background: #aaa; cursor: default; }
+
+/* ── Ekran przejścia ── */
+#transition-screen {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,1);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+#transition-box {
+  background: #fff;
+  border-radius: 16px;
+  padding: 48px 60px;
+  max-width: 420px;
+  text-align: center;
+}
+
+#transition-box h2 { font-size: 1.5rem; color: #1a6faf; margin-bottom: 10px; }
+#transition-box p  { color: #555; margin-bottom: 24px; }
+#transition-count  { font-size: 5rem; font-weight: bold; color: #dc3545; line-height: 1; }
+
+#transition-count.hidden {
+  display: none;
+}
+
+@media (max-width: 840px) {
+  #boards {
+    gap: 16px;
+  }
+  .board {
+    min-width: 280px;
+  }
+}
+
+/* ── Rules ── */
+#rules {
+  margin-top: 18px;
+  border-radius: 10px;
+  border: 1px solid #d8dce0;
+  background: #fff;
+  padding: 14px 18px;
+}
+
